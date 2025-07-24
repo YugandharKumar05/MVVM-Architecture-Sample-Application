@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CharacterListScreen(viewModel = viewModel)
+            Log.d("character")
         }
 
         viewModel.getCharacters()
