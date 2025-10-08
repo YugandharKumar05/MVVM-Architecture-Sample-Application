@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/maps_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.theme.screen.MapsActivity">
+
+    <!-- Map fragment -->
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Overlay UI at top -->
+    <LinearLayout
+        android:id="@+id/search_container"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="@android:color/transparent"
+        android:layout_gravity="top"
+        android:gravity="center_horizontal">
+
+        <AutoCompleteTextView
+            android:id="@+id/from_location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:hint="From"
+            android:padding="10dp"
+            android:textColorHint="@color/black"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+        <AutoCompleteTextView
+            android:id="@+id/to_location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:hint="Destination"
+            android:padding="10dp"
+            android:textColorHint="@color/black" />
+    </LinearLayout>
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/myLocationButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/icn_current_location"
+        android:layout_gravity="bottom|end" />
+
+</FrameLayout>

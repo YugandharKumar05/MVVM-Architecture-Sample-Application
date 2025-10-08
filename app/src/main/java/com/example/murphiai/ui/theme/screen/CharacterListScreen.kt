@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -16,7 +17,7 @@ import com.example.murphiai.ui.theme.viewmodel.CharacterViewModel
 import com.example.murphiai.utils.NetworkResult
 
 @Composable
-fun CharacterListScreen(viewModel: CharacterViewModel) {
+fun CharacterListScreen(viewModel: CharacterViewModel, onCharacterClick: (Int) -> Unit = {}) {
     val charactersState = viewModel.characters.collectAsState()
 
     when (val result = charactersState.value) {
@@ -31,7 +32,7 @@ fun CharacterListScreen(viewModel: CharacterViewModel) {
                 contentPadding = PaddingValues(16.dp)
             ) {
                 items(result.data) { character ->
-                    CharacterItem(character)
+                    CharacterItem(character, onClick = { onCharacterClick(character.id) })
                 }
             }
         }
@@ -44,11 +45,12 @@ fun CharacterListScreen(viewModel: CharacterViewModel) {
 }
 
 @Composable
-fun CharacterItem(character: Character) {
+fun CharacterItem(character: Character, onClick: () -> Unit = {}) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(8.dp)
+            .clickable { onClick() },
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Row(modifier = Modifier.padding(16.dp)) {
